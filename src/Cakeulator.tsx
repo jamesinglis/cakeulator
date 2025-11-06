@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Cake, Users, Baby, GraduationCap, ChefHat, Calculator, Info } from 'lucide-react';
 
 export default function Cakeulator() {
@@ -58,7 +58,7 @@ export default function Cakeulator() {
 
   const result = calculateCakes();
 
-  const handleNumberInput = (value, setter) => {
+  const handleNumberInput = (value: string, setter: (val: number) => void) => {
     const num = parseInt(value) || 0;
     setter(Math.min(Math.max(0, num), 999));
   };
